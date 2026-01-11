@@ -1,0 +1,2692 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>far cry far my boi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Black+Ops+One&amp;family=Special+Elite&amp;family=Orbitron:wght@400;700;900&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .font-military {
+            font-family: 'Black Ops One', cursive;
+        }
+
+        .font-typewriter {
+            font-family: 'Special Elite', cursive;
+        }
+
+        .font-hud {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .jungle-bg {
+            background: linear-gradient(135deg, #0a1f0a 0%, #1a3a1a 25%, #2d4a2d 50%, #1a3a1a 75%, #0a1f0a 100%);
+        }
+
+        .sunset-overlay {
+            background: linear-gradient(to bottom,
+                    rgba(255, 87, 34, 0.3) 0%,
+                    rgba(255, 152, 0, 0.2) 30%,
+                    rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .metal-frame {
+            background: linear-gradient(145deg, #3a3a3a 0%, #2a2a2a 50%, #1a1a1a 100%);
+            border: 3px solid #5a5a5a;
+            box-shadow:
+                inset 0 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 87, 34, 0.3),
+                0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .metal-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E");
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        .screen-scanline {
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.1) 2px,
+                    rgba(0, 0, 0, 0.1) 4px);
+        }
+
+        .input-military {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff5722;
+            color: #ff9800;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-military:focus {
+            outline: none;
+            border-color: #ffeb3b;
+            box-shadow: 0 0 20px rgba(255, 152, 0, 0.5);
+        }
+
+        .btn-tactical {
+            background: linear-gradient(180deg, #ff5722 0%, #d84315 100%);
+            border: 2px solid #ff9800;
+            color: #fff;
+            font-family: 'Black Ops One', cursive;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-tactical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-tactical:hover::before {
+            left: 100%;
+        }
+
+        .btn-tactical:hover {
+            background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
+            box-shadow: 0 0 30px rgba(255, 87, 34, 0.6);
+            transform: scale(1.02);
+        }
+
+        .hud-bar {
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(30, 30, 30, 0.9) 100%);
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .health-bar {
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+        }
+
+        .xp-bar {
+            background: linear-gradient(90deg, #ff9800 0%, #ffeb3b 100%);
+            box-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+        }
+
+        .mission-card {
+            background: linear-gradient(145deg, rgba(40, 40, 40, 0.95) 0%, rgba(20, 20, 20, 0.98) 100%);
+            border: 2px solid #5a5a5a;
+            border-left: 4px solid #ff5722;
+        }
+
+        .intel-scroll {
+            background: linear-gradient(180deg, #d4b896 0%, #c4a882 50%, #b49872 100%);
+            border: none;
+            box-shadow:
+                inset 0 0 30px rgba(0, 0, 0, 0.3),
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .map-container {
+            background: linear-gradient(135deg, #8b7355 0%, #a08060 50%, #8b7355 100%);
+            border: 4px solid #5d4e37;
+        }
+
+        .map-marker {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: #ff5722;
+            }
+
+            51%,
+            100% {
+                border-color: transparent;
+            }
+        }
+
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #ff5722;
+            animation: typewriter 3s steps(40) forwards, blink 0.8s infinite;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            92% {
+                transform: translate(-2px, 1px);
+            }
+
+            94% {
+                transform: translate(2px, -1px);
+            }
+
+            96% {
+                transform: translate(-1px, 2px);
+            }
+
+            98% {
+                transform: translate(1px, -2px);
+            }
+        }
+
+        .glitch-text:hover {
+            animation: glitch 0.3s ease-in-out;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeSlideIn 0.6s ease-out forwards;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .choice-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #5a5a5a;
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn:hover {
+            border-color: #ff5722;
+            background: rgba(255, 87, 34, 0.2);
+            transform: translateX(10px);
+        }
+
+        .hidden-icon {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hidden-icon:hover {
+            filter: drop-shadow(0 0 10px #ff5722);
+        }
+
+        .found {
+            animation: found-pulse 0.5s ease;
+        }
+
+        @keyframes found-pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.5);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .jungle-pattern {
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(34, 139, 34, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 142, 35, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(85, 107, 47, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 60% 60%, rgba(0, 100, 0, 0.2) 0%, transparent 40%);
+        }
+
+        .radio-tower-hunt {
+            position: relative;
+            background: linear-gradient(to bottom, #1a3a1a 0%, #0d1f0d 100%);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        .confetti:nth-child(1) {
+            background: #ff5722;
+        }
+
+        .confetti:nth-child(2) {
+            background: #ffeb3b;
+        }
+
+        .confetti:nth-child(3) {
+            background: #4caf50;
+        }
+
+        .confetti:nth-child(4) {
+            background: #2196f3;
+        }
+
+        .confetti:nth-child(5) {
+            background: #ff9800;
+        }
+
+        .confetti:nth-child(6) {
+            background: #e91e63;
+        }
+
+        .confetti:nth-child(7) {
+            background: #9c27b0;
+        }
+
+        .confetti:nth-child(8) {
+            background: #00bcd4;
+        }
+
+        .confetti:nth-child(9) {
+            background: #8bc34a;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                top: -10px;
+                transform: translateX(0) rotate(0deg);
+            }
+
+            100% {
+                top: 100%;
+                transform: translateX(50px) rotate(360deg);
+            }
+        }
+
+        .enemy-target {
+            cursor: crosshair;
+            transition: all 0.2s ease;
+            opacity: 0.85;
+            filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.6));
+        }
+
+        .enemy-target:hover {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px #ff5722);
+            transform: scale(1.05);
+        }
+
+        @keyframes target-hit {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5) rotate(45deg);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(0) rotate(90deg);
+                opacity: 0;
+            }
+        }
+
+        .target-hit {
+            animation: target-hit 0.5s ease-out forwards;
+        }
+
+        .crosshair {
+            transition: all 0.1s ease;
+        }
+
+        .loot-glow {
+            animation: loot-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes loot-pulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 15px #ffd700);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 30px #ffeb3b);
+            }
+        }
+
+        .loot-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .loot-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        @keyframes levelUp {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        .level-up-bar {
+            animation: levelUp 2s ease-out forwards;
+        }
+
+        .loot-box {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.6));
+        }
+
+        .loot-box:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px #ffd700);
+        }
+
+        .loot-box.collected {
+            opacity: 0.3;
+            cursor: default;
+            filter: grayscale(1);
+        }
+
+        .loot-box.collected:hover {
+            transform: scale(1);
+            filter: grayscale(1);
+        }
+
+        @keyframes lootPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .loot-box:not(.collected) {
+            animation: lootPulse 2s ease-in-out infinite;
+        }
+
+        .loot-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .loot-modal.active {
+            display: flex;
+        }
+
+        @keyframes polaroidDrop {
+            from {
+                transform: translateY(-100px) rotate(-10deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .polaroid {
+            animation: polaroidDrop 0.5s ease-out;
+        }
+    </style>
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full overflow-auto jungle-bg text-white"><!-- HUD Bar -->
+    <div id="hud" class="fixed top-0 left-0 right-0 z-50 hud-bar px-4 py-2 hidden">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-red-500" viewbox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                    <div class="w-32 h-3 bg-gray-800 rounded-full overflow-hidden">
+                        <div id="health-fill" class="health-bar h-full rounded-full transition-all duration-500"
+                            style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2"><span class="font-hud text-xs text-yellow-400">XP</span>
+                    <div class="w-24 h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div id="xp-fill" class="xp-bar h-full rounded-full transition-all duration-500"
+                            style="width: 0%"></div>
+                    </div><span id="xp-text" class="font-hud text-xs text-yellow-400">0/100</span>
+                </div>
+            </div>
+            <div class="font-military text-sm tracking-wider"><span id="hud-hero-name"
+                    class="text-orange-400">OPERATIVE</span> <span class="text-gray-400">| LEVEL 22</span>
+            </div>
+            <!-- Add this volume/music control -->
+            <div class="flex items-center gap-2">
+                <button id="music-toggle" class="bg-gray-800 hover:bg-gray-700 rounded p-1 transition-colors"
+                    title="Toggle background music">
+                    <svg id="music-icon" class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                    </svg>
+                </button>
+            </div>
+
+            <script>
+                // Music toggle functionality - WITH BETTER FEEDBACK
+                document.getElementById('music-toggle').addEventListener('click', function () {
+                    const icon = document.getElementById('music-icon');
+                    const isMuted = icon.getAttribute('data-muted') === 'true';
+
+                    AudioSystem.toggleBackgroundMusic();
+
+                    if (isMuted) {
+                        // Enable music - show jungle icon
+                        icon.innerHTML = `<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>`;
+                        icon.setAttribute('data-muted', 'false');
+                        icon.classList.remove('text-gray-500');
+                        icon.classList.add('text-green-400');
+                        this.title = "Mystic Jungle Music ON";
+                    } else {
+                        // Mute music - show muted icon
+                        icon.innerHTML = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>`;
+                        icon.setAttribute('data-muted', 'true');
+                        icon.classList.remove('text-green-400');
+                        icon.classList.add('text-gray-500');
+                        this.title = "Mystic Jungle Music OFF";
+                    }
+                });
+            </script>
+
+        </div>
+    </div><!-- PAGE 1: Login Screen -->
+    <div id="page-login" class="page active flex-col items-center justify-center h-full p-4 relative">
+        <div class="absolute inset-0 sunset-overlay"></div>
+        <div class="absolute inset-0 jungle-pattern"></div>
+        <div class="absolute inset-0 screen-scanline pointer-events-none"></div>
+        <div class="relative z-10 w-full max-w-md"><!-- Classified Header -->
+            <div class="text-center mb-6 animate-in">
+                <div class="inline-block bg-red-600 px-4 py-1 transform -rotate-2 mb-2"><span
+                        class="font-military text-sm tracking-widest">TOP SECRET</span>
+                </div>
+                <h1 class="font-military text-3xl md:text-4xl text-orange-400 glitch-text tracking-wider">CLASSIFIED
+                    ACCESS</h1>
+                <p class="font-typewriter text-gray-400 mt-2 text-sm">RESISTANCE NETWORK // SECURE TERMINAL</p>
+            </div><!-- Login Box -->
+            <div class="metal-frame rounded-lg p-6 md:p-8 relative">
+                <div class="absolute top-2 right-2 flex gap-1">
+                    <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                    <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                </div>
+                <div class="space-y-4">
+                    <div><label class="font-military text-xs tracking-widest text-gray-400 block mb-2">IDENTITY</label>
+                        <input type="text" id="login-username" class="input-military w-full px-4 py-3 rounded text-sm"
+                            placeholder="Enter codename...">
+                    </div>
+                    <div><label class="font-military text-xs tracking-widest text-gray-400 block mb-2">ACCESS
+                            CODE</label> <input type="password" id="login-password"
+                            class="input-military w-full px-4 py-3 rounded text-sm" placeholder="Enter access code...">
+                    </div>
+                    <div id="login-error"
+                        class="hidden text-red-400 font-typewriter text-sm text-center py-2 bg-red-900/30 rounded">
+                        ACCESS DENIED - Invalid credentials
+                    </div><button id="btn-login" class="btn-tactical w-full py-3 rounded font-bold text-lg mt-4">
+                        AUTHENTICATE </button>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="font-typewriter text-xs text-gray-500 text-center">YARA LIBERATION FRONT // SECURE CHANNEL
+                    </p>
+                </div>
+            </div>
+            <p class="font-typewriter text-xs text-yellow-400 text-center bg-yellow-900/30 p-2 rounded mt-4">
+                Hint: Username: <span class="font-bold">huh? me kyu batau</span> | Password: <span
+                    class="font-bold">itna bhi nahi ata? gadha</span>
+            </p>
+        </div>
+    </div><!-- PAGE 2: Mission Briefing -->
+    <div id="page-mission" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-6"><!-- Mission Header -->
+            <div class="text-center mb-8 animate-in">
+                <div
+                    class="inline-flex items-center gap-2 bg-orange-600/20 border border-orange-500 px-4 py-2 rounded mb-4">
+                    <svg class="w-5 h-5 text-orange-400" viewbox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg><span class="font-hud text-orange-400 text-sm">NEW MISSION AVAILABLE</span>
+                </div>
+                <h1 id="mission-title-display" class="font-military text-2xl md:text-4xl text-white tracking-wide">
+                    CELEBRATE THE LEGEND</h1>
+                <p class="font-typewriter text-gray-400 mt-2">Priority: MAXIMUM // Status: ACTIVE</p>
+            </div><!-- Mission Card -->
+            <div class="mission-card rounded-lg p-6 animate-in" style="animation-delay: 0.2s">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-military text-lg text-orange-400 mb-2">MAIN OBJECTIVE</h3>
+                        <p id="mission-objective-text" class="font-typewriter text-gray-300 typing-text">Make this the
+                            most legendary birthday in Yara's history.</p>
+                    </div>
+                </div>
+            </div><!-- Intel Scroll -->
+            <div class="intel-scroll rounded-lg p-6 md:p-8 animate-in" style="animation-delay: 0.4s">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg class="w-6 h-6 text-amber-800" viewbox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                    </svg>
+                    <h3 class="font-military text-amber-900 tracking-wider">RESISTANCE INTEL</h3>
+                </div>
+                <div class="font-typewriter text-amber-900 space-y-3 text-sm md:text-base leading-relaxed">
+                    <p>To our beloved operative <span id="intel-hero-name" class="font-bold">MRUDUL</span>,</p>
+                    <p id="personal-message-display">On this day, a legend was born. Through every mission, every
+                        challenge, and every victory - you've proven yourself to be the most extraordinary person in all
+                        of Yara.</p>
+                    <p>Your courage inspires the resistance. Your smile brightens the darkest jungle. Today, we
+                        celebrate YOU.</p>
+                    <p class="text-right mt-4">— With all my love,<br><span class="font-bold">Tanisha</span><br>
+                        Yara Liberation Front</p>
+                </div>
+            </div><!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 animate-in" style="animation-delay: 0.6s"><button
+                    id="btn-to-games" class="btn-tactical flex-1 py-4 rounded text-center"> BEGIN TRIALS </button>
+                <button id="btn-to-map" class="btn-tactical flex-1 py-4 rounded text-center"
+                    style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> VIEW MAP </button>
+            </div>
+        </div>
+    </div><!-- PAGE 3: Mini Games Hub -->
+    <div id="page-games" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-6">
+            <div class="text-center mb-6">
+                <h1 class="font-military text-2xl md:text-3xl text-orange-400 tracking-wide">THE TRIALS OF THE RAKYAT
+                </h1>
+                <p class="font-typewriter text-gray-400 mt-2">Complete challenges to earn XP</p>
+            </div><!-- Game Cards -->
+            <div class="grid md:grid-cols-2 gap-4"><!-- Shooting Gallery -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-shooting">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-red-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
+                                <circle cx="12" cy="12" r="5" fill="#ff5722" />
+                                <circle cx="12" cy="12" r="2" fill="#fff" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">CLEAR THE OUTPOST</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Hunt 22 hidden targets</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between"><span class="font-hud text-xs text-yellow-400">+75
+                            XP</span> <span id="shooting-status"
+                            class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div><!-- Stealth Mission -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-stealth">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-green-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">STEALTH MISSION</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Find the hidden radio tower</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between"><span class="font-hud text-xs text-yellow-400">+25
+                            XP</span> <span id="stealth-status" class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div><!-- Wildlife Encounter -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-wildlife">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-amber-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">WILDLIFE ENCOUNTER</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Quick time event challenge</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between"><span class="font-hud text-xs text-yellow-400">+25
+                            XP</span> <span id="wildlife-status"
+                            class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div><!-- Trivia Hunt -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-trivia">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-blue-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">INTEL QUIZ</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Test your knowledge</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between"><span class="font-hud text-xs text-yellow-400">+50
+                            XP</span> <span id="trivia-status" class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div><!-- Arsenal -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-arsenal">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-purple-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">THE ARSENAL</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Choose your loadout</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between"><span class="font-hud text-xs text-yellow-400">+0 XP
+                            (BONUS)</span> <span id="arsenal-status"
+                            class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div>
+                <!-- Loot Box Hunt -->
+                <div class="mission-card rounded-lg p-5 cursor-pointer hover:border-orange-500 transition-all"
+                    id="game-lootbox">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-yellow-700 rounded flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20 7h-4V5l-2-2h-4L8 5v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 5h4v2h-4V5zm11 15H3V9h2v2h2V9h10v2h2V9h2v11z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-military text-white">INTEL RECOVERY</h3>
+                            <p class="font-typewriter text-xs text-gray-400">Find 8 hidden supply crates</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-hud text-xs text-yellow-400">+40 XP</span>
+                        <span id="lootbox-status" class="font-hud text-xs text-gray-500">INCOMPLETE</span>
+                    </div>
+                </div>
+            </div><button id="btn-back-mission" class="btn-tactical w-full py-3 rounded mt-4"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> RETURN TO BRIEFING </button>
+        </div>
+    </div><!-- PAGE 4: Shooting Gallery -->
+    <div id="page-shooting" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-4">
+            <div class="text-center mb-4">
+                <h2 class="font-military text-xl text-orange-400">SIDE MISSION: CLEAR THE OUTPOST</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Locate and eliminate all hostile targets</p>
+                <p class="font-typewriter text-red-400 text-xs mt-1">⚠️ TIME LIMIT: 60 SECONDS</p>
+                <div class="inline-flex items-center gap-4 mt-2">
+                    <div class="bg-red-900/30 border border-red-500 px-4 py-1 rounded"><span
+                            class="font-hud text-red-400 text-lg font-bold">TARGET <span
+                                id="target-count">0</span>/22</span>
+                    </div>
+                    <div class="bg-orange-900/30 border border-orange-500 px-4 py-1 rounded"><span
+                            class="font-hud text-sm">⏱ <span id="timer-display">00:60</span></span>
+                    </div>
+                </div>
+            </div><!-- Dynamic Outpost Scene Container -->
+            <div id="outpost-scene-container" class="relative rounded-lg overflow-hidden" style="height: 450px;">
+                <!-- Scene will be injected dynamically -->
+            </div>
+            <div class="flex gap-3"><button id="btn-shooting-start" class="btn-tactical flex-1 py-3 rounded"> START
+                    MISSION </button> <button id="btn-shooting-back" class="btn-tactical py-3 px-6 rounded"
+                    style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> ABORT </button>
+            </div>
+        </div>
+    </div><!-- PAGE: Shooting Complete -->
+    <div id="page-shooting-complete"
+        class="page flex-col items-center justify-center h-full p-4 pt-20 pb-8 relative overflow-auto">
+        <div class="absolute inset-0 jungle-pattern"></div>
+        <div class="absolute inset-0"
+            style="background: radial-gradient(circle at center, rgba(255, 193, 7, 0.3) 0%, transparent 70%);"></div>
+        <!-- Animated confetti -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="confetti" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="confetti" style="left: 20%; animation-delay: 0.2s;"></div>
+            <div class="confetti" style="left: 30%; animation-delay: 0.4s;"></div>
+            <div class="confetti" style="left: 40%; animation-delay: 0.1s;"></div>
+            <div class="confetti" style="left: 50%; animation-delay: 0.3s;"></div>
+            <div class="confetti" style="left: 60%; animation-delay: 0.5s;"></div>
+            <div class="confetti" style="left: 70%; animation-delay: 0.2s;"></div>
+            <div class="confetti" style="left: 80%; animation-delay: 0.4s;"></div>
+            <div class="confetti" style="left: 90%; animation-delay: 0.1s;"></div>
+        </div>
+        <div class="relative z-10 text-center max-w-2xl">
+            <div class="mb-4">
+                <div
+                    class="inline-flex items-center gap-2 bg-green-900/30 border border-green-500 px-6 py-2 rounded mb-4 animate-pulse">
+                    <span class="font-military text-green-400 text-2xl">🎉 LEVEL 21 → 22 🎉</span>
+                </div>
+                <div class="w-full max-w-md mx-auto bg-gray-800 rounded-full h-6 overflow-hidden mb-2">
+                    <div class="level-up-bar h-full bg-gradient-to-r from-orange-500 via-yellow-400 to-green-400"></div>
+                </div>
+                <p class="font-hud text-yellow-400 text-lg">⭐ LEVEL 22 ACHIEVED! ⭐</p>
+                <p class="font-typewriter text-gray-400 text-sm mt-2">You've reached legendary status, Agent!</p>
+            </div>
+            <h1 class="font-military text-3xl md:text-5xl text-orange-400 mb-4 animate-in">MISSION ACCOMPLISHED!</h1>
+            <div class="metal-frame rounded-lg p-8 mb-6 animate-in" style="animation-delay: 0.2s;">
+                <p class="font-military text-2xl md:text-3xl text-yellow-400 mb-4">AGENT <span
+                        id="shooting-hero-name">MRUDUL</span>!</p>
+                <p class="font-typewriter text-gray-300 text-lg mb-6">YOU CLEARED THE OUTPOST WITH PRECISION!</p>
+                <!-- Military Supply Crate Cake -->
+                <div class="mb-6 loot-glow">
+                    <svg class="w-56 h-56 mx-auto" viewbox="0 0 240 240"><!-- Bottom tier - Camouflage -->
+                        <defs>
+                            <pattern id="camo" x="0" y="0" width="20" height="20" patternunits="userSpaceOnUse">
+                                <rect width="20" height="20" fill="#4a5a3a" />
+                                <circle cx="5" cy="5" r="3" fill="#3a4a2a" />
+                                <circle cx="15" cy="12" r="4" fill="#5a6a4a" />
+                                <circle cx="8" cy="16" r="2" fill="#2a3a1a" />
+                            </pattern>
+                        </defs> <!-- Bottom tier -->
+                        <ellipse cx="120" cy="185" rx="85" ry="18" fill="#3a3a3a" />
+                        <rect x="35" y="145" width="170" height="40" fill="url(#camo)" rx="3" />
+                        <ellipse cx="120" cy="145" rx="85" ry="18" fill="#5a6a4a" />
+                        <!-- Middle tier - Burlap texture -->
+                        <ellipse cx="120" cy="130" rx="70" ry="15" fill="#2a2a2a" />
+                        <rect x="50" y="95" width="140" height="35" fill="#8b7355" rx="3" />
+                        <ellipse cx="120" cy="95" rx="70" ry="15" fill="#a0876a" /> <!-- Stencil text on middle tier -->
+                        <text x="120" y="115" font-family="Impact, sans-serif" font-size="10" fill="#ff5722"
+                            text-anchor="middle" font-weight="bold">
+                            HAPPY BIRTHDAY
+                        </text> <text x="120" y="125" font-family="Impact, sans-serif" font-size="11" fill="#ff5722"
+                            text-anchor="middle" font-weight="bold">
+                            MRUDUL
+                        </text> <!-- Top tier -->
+                        <ellipse cx="120" cy="80" rx="55" ry="12" fill="#2a2a2a" />
+                        <rect x="65" y="50" width="110" height="30" fill="#6d5d4b" rx="3" />
+                        <ellipse cx="120" cy="50" rx="55" ry="12" fill="#8d7d6b" /> <!-- Vintage radio on top -->
+                        <rect x="100" y="35" width="40" height="15" fill="#4a3a2a" rx="2" />
+                        <rect x="105" y="30" width="30" height="5" fill="#5a4a3a" rx="1" />
+                        <circle cx="110" cy="42" r="3" fill="#ff5722" class="animate-pulse" />
+                        <line x1="135" y1="30" x2="135" y2="25" stroke="#888" stroke-width="2" />
+                        <circle cx="135" cy="25" r="2" fill="#888" /> <!-- Gold tiger -->
+                        <g transform="translate(145, 30) scale(0.5)">
+                            <ellipse cx="10" cy="15" rx="12" ry="8" fill="#ffd700" />
+                            <ellipse cx="10" cy="8" rx="8" ry="6" fill="#ffd700" />
+                            <ellipse cx="4" cy="4" rx="3" ry="4" fill="#ffd700" />
+                            <ellipse cx="16" cy="4" rx="3" ry="4" fill="#ffd700" />
+                            <circle cx="7" cy="7" r="1.5" fill="#2a2a2a" />
+                            <circle cx="13" cy="7" r="1.5" fill="#2a2a2a" />
+                        </g> <!-- Red industrial canisters (like dynamite) with glowing wires -->
+                        <rect x="75" y="20" width="8" height="20" fill="#c62828" rx="2" />
+                        <rect x="88" y="20" width="8" height="20" fill="#c62828" rx="2" />
+                        <rect x="101" y="20" width="8" height="20" fill="#c62828" rx="2" />
+                        <!-- Glowing orange wires/fuses -->
+                        <line x1="79" y1="20" x2="79" y2="10" stroke="#ff5722" stroke-width="2" />
+                        <line x1="92" y1="20" x2="92" y2="12" stroke="#ff5722" stroke-width="2" />
+                        <line x1="105" y1="20" x2="105" y2="8" stroke="#ff5722" stroke-width="2" />
+                        <circle cx="79" cy="10" r="2" fill="#ffeb3b" class="animate-pulse" />
+                        <circle cx="92" cy="12" r="2" fill="#ffeb3b" class="animate-pulse" />
+                        <circle cx="105" cy="8" r="2" fill="#ffeb3b" class="animate-pulse" />
+                        <!-- Metal straps on crate -->
+                        <rect x="35" y="155" width="170" height="3" fill="#4a4a4a" />
+                        <rect x="35" y="170" width="170" height="3" fill="#4a4a4a" />
+                        <rect x="50" y="105" width="140" height="2" fill="#5a5a5a" />
+                        <rect x="50" y="118" width="140" height="2" fill="#5a5a5a" />
+                    </svg>
+                </div>
+                <div class="bg-green-900/30 border border-green-500 rounded px-4 py-3 mb-6">
+                    <p class="font-hud text-green-400 text-lg">🎯 ALL 22 TARGETS ELIMINATED</p>
+                    <p class="font-hud text-yellow-400 text-sm mt-1">+75 XP AWARDED</p>
+                    <p class="font-hud text-gray-400 text-xs mt-1">Time: <span id="final-time">00:00</span></p>
+                </div><!-- Loot Box -->
+                <div
+                    class="bg-gradient-to-b from-yellow-900/40 to-orange-900/40 border-2 border-yellow-500 rounded-lg p-4 mb-4">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <svg class="w-6 h-6 text-yellow-400" viewbox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20 7h-4V5l-2-2h-4L8 5v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 5h4v2h-4V5zm11 15H3V9h2v2h2V9h10v2h2V9h2v11z" />
+                        </svg>
+                        <h3 class="font-military text-yellow-400 text-lg">LEGENDARY LOOT ACQUIRED</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3"><!-- The Tanisha Charm -->
+                        <div class="loot-item bg-black/50 border border-pink-500 rounded p-3">
+                            <svg class="w-10 h-10 mx-auto mb-2 text-pink-400" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                            <p class="font-military text-pink-400 text-xs">THE TANISHA CHARM</p>
+                            <p class="font-typewriter text-gray-400 text-xs mt-1">Grants: Infinite Happiness</p>
+                        </div><!-- The Anniversary Rifle -->
+                        <div class="loot-item bg-black/50 border border-yellow-500 rounded p-3">
+                            <svg class="w-10 h-10 mx-auto mb-2 text-yellow-400" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h18v8zM12 9L9 12l3 3 3-3-3-3z" />
+                            </svg>
+                            <p class="font-military text-yellow-400 text-xs">ANNIVERSARY RIFLE</p>
+                            <p class="font-typewriter text-gray-400 text-xs mt-1">Gold-Tier Legendary</p>
+                        </div><!-- Map to the Future -->
+                        <div class="loot-item bg-black/50 border border-blue-500 rounded p-3">
+                            <svg class="w-10 h-10 mx-auto mb-2 text-blue-400" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
+                            </svg>
+                            <p class="font-military text-blue-400 text-xs">MAP TO THE FUTURE</p>
+                            <p class="font-typewriter text-gray-400 text-xs mt-1">Next Adventure Awaits</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="font-typewriter text-gray-400 text-base">Happy Birthday from your wifey! May your year be
+                    filled with victories and adventures! 🎂</p>
+            </div><button id="btn-shooting-complete-back" class="btn-tactical px-8 py-3 rounded"> RETURN TO BASE
+            </button>
+        </div>
+
+    </div><!-- PAGE 5: Stealth Game -->
+    <div id="page-stealth" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-4">
+            <div class="text-center">
+                <h2 class="font-military text-xl text-orange-400">STEALTH MISSION</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Find the hidden radio tower in the jungle</p>
+            </div>
+            <div class="radio-tower-hunt rounded-lg p-4 relative overflow-hidden" style="height: 400px;">
+                <!-- Jungle elements -->
+                <div class="absolute inset-0"><!-- Trees and foliage SVGs -->
+                    <svg class="absolute w-16 h-24" style="top: 20%; left: 10%;" viewbox="0 0 64 96" fill="#1a472a">
+                        <ellipse cx="32" cy="30" rx="28" ry="25" />
+                        <ellipse cx="32" cy="50" rx="24" ry="22" />
+                        <rect x="28" y="60" width="8" height="36" fill="#4a3728" />
+                    </svg>
+                    <svg class="absolute w-20 h-28" style="top: 30%; left: 60%;" viewbox="0 0 64 96" fill="#2d5a3d">
+                        <ellipse cx="32" cy="28" rx="30" ry="26" />
+                        <ellipse cx="32" cy="52" rx="26" ry="24" />
+                        <rect x="27" y="65" width="10" height="30" fill="#5d4037" />
+                    </svg>
+                    <svg class="absolute w-14 h-20" style="top: 50%; left: 25%;" viewbox="0 0 64 96" fill="#3d6b4f">
+                        <ellipse cx="32" cy="32" rx="26" ry="28" />
+                        <rect x="29" y="50" width="6" height="25" fill="#6d4c41" />
+                    </svg>
+                    <svg class="absolute w-18 h-26" style="top: 15%; left: 75%;" viewbox="0 0 64 96" fill="#1e5631">
+                        <ellipse cx="32" cy="30" rx="28" ry="26" />
+                        <ellipse cx="32" cy="55" rx="22" ry="20" />
+                        <rect x="28" y="65" width="8" height="30" fill="#4e342e" />
+                    </svg>
+                    <svg class="absolute w-12 h-18" style="top: 60%; left: 80%;" viewbox="0 0 64 96" fill="#2e7d32">
+                        <ellipse cx="32" cy="35" rx="24" ry="30" />
+                        <rect x="29" y="55" width="6" height="20" fill="#5d4037" />
+                    </svg>
+                    <svg class="absolute w-16 h-22" style="top: 45%; left: 45%;" viewbox="0 0 64 96" fill="#388e3c">
+                        <ellipse cx="32" cy="32" rx="26" ry="28" />
+                        <rect x="28" y="52" width="8" height="28" fill="#4a3728" />
+                    </svg><!-- Hidden Radio Tower -->
+                    <svg id="radio-tower" class="hidden-icon absolute w-8 h-16 cursor-pointer"
+                        style="top: 38%; left: 52%;" viewbox="0 0 32 64">
+                        <rect x="14" y="20" width="4" height="44" fill="#616161" />
+                        <polygon points="16,0 12,20 20,20" fill="#757575" />
+                        <rect x="10" y="25" width="12" height="2" fill="#757575" />
+                        <rect x="8" y="35" width="16" height="2" fill="#757575" />
+                        <rect x="6" y="45" width="20" height="2" fill="#757575" />
+                        <circle cx="16" cy="5" r="3" fill="#f44336" class="animate-pulse" />
+                    </svg>
+                </div><!-- Scan overlay -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-transparent via-green-500/10 to-transparent animate-pulse pointer-events-none">
+                </div>
+            </div>
+            <p id="stealth-hint" class="font-typewriter text-center text-gray-400 text-sm">Hint: Look carefully near the
+                center of the jungle...</p><button id="btn-back-games" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> ABORT MISSION </button>
+        </div>
+
+    </div><!-- PAGE 5: Wildlife Encounter -->
+    <div id="page-wildlife" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-lg mx-auto w-full space-y-6 text-center">
+            <h2 class="font-military text-xl text-orange-400">WILDLIFE ENCOUNTER</h2>
+            <div class="mission-card rounded-lg p-6"><!-- Tiger SVG -->
+                <svg class="w-32 h-32 mx-auto mb-4" viewbox="0 0 128 128">
+                    <ellipse cx="64" cy="80" rx="45" ry="35" fill="#ff9800" />
+                    <ellipse cx="64" cy="50" rx="35" ry="30" fill="#ff9800" /> <!-- Ears -->
+                    <ellipse cx="35" cy="30" rx="12" ry="15" fill="#ff9800" />
+                    <ellipse cx="35" cy="30" rx="8" ry="10" fill="#ffcc80" />
+                    <ellipse cx="93" cy="30" rx="12" ry="15" fill="#ff9800" />
+                    <ellipse cx="93" cy="30" rx="8" ry="10" fill="#ffcc80" /> <!-- Stripes -->
+                    <path d="M45 40 Q50 45 45 55" stroke="#212121" stroke-width="3" fill="none" />
+                    <path d="M55 35 Q60 42 55 52" stroke="#212121" stroke-width="3" fill="none" />
+                    <path d="M73 35 Q68 42 73 52" stroke="#212121" stroke-width="3" fill="none" />
+                    <path d="M83 40 Q78 45 83 55" stroke="#212121" stroke-width="3" fill="none" /> <!-- Eyes -->
+                    <ellipse cx="50" cy="45" rx="8" ry="6" fill="#fff" />
+                    <ellipse cx="78" cy="45" rx="8" ry="6" fill="#fff" />
+                    <circle cx="52" cy="45" r="4" fill="#212121" />
+                    <circle cx="80" cy="45" r="4" fill="#212121" /> <!-- Nose -->
+                    <ellipse cx="64" cy="58" rx="6" ry="4" fill="#e65100" /> <!-- Mouth -->
+                    <path d="M58 65 Q64 72 70 65" stroke="#212121" stroke-width="2" fill="none" /> <!-- Whiskers -->
+                    <line x1="30" y1="55" x2="45" y2="58" stroke="#212121" stroke-width="1.5" />
+                    <line x1="30" y1="62" x2="45" y2="62" stroke="#212121" stroke-width="1.5" />
+                    <line x1="83" y1="58" x2="98" y2="55" stroke="#212121" stroke-width="1.5" />
+                    <line x1="83" y1="62" x2="98" y2="62" stroke="#212121" stroke-width="1.5" />
+                </svg>
+                <p class="font-typewriter text-gray-300 mb-6">A wild tiger blocks your path! What do you do?</p>
+                <div id="wildlife-choices" class="space-y-3"><button
+                        class="choice-btn w-full p-4 rounded text-left font-typewriter text-gray-300"
+                        data-choice="distract"> <span class="text-orange-400 mr-2">▶</span> DISTRACT with a flare
+                    </button> <button class="choice-btn w-full p-4 rounded text-left font-typewriter text-gray-300"
+                        data-choice="tame"> <span class="text-orange-400 mr-2">▶</span> Attempt to TAME </button>
+                </div>
+                <div id="wildlife-result" class="hidden mt-6"></div>
+            </div><button id="btn-wildlife-back" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> RETURN TO HUB </button>
+        </div>
+    </div><!-- PAGE 6: Trivia -->
+    <div id="page-trivia" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-lg mx-auto w-full space-y-6">
+            <div class="text-center">
+                <h2 class="font-military text-xl text-orange-400">RESISTANCE INTEL QUIZ</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Test your knowledge, operative</p>
+            </div>
+            <div class="mission-card rounded-lg p-6">
+                <div class="flex items-center justify-between mb-4"><span
+                        class="font-hud text-xs text-gray-400">QUESTION <span id="q-current">1</span>/3</span> <span
+                        class="font-hud text-xs text-yellow-400">SCORE: <span id="trivia-score">0</span></span>
+                </div>
+                <div id="trivia-question" class="space-y-4">
+                    <p class="font-typewriter text-gray-200 text-lg" id="q-text">Loading question...</p>
+                    <div id="trivia-answers" class="space-y-2"></div>
+                </div>
+                <div id="trivia-complete" class="hidden text-center py-8">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-yellow-400" viewbox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                    </svg>
+                    <h3 class="font-military text-xl text-orange-400 mb-2">MISSION COMPLETE</h3>
+                    <p class="font-typewriter text-gray-300">Final Score: <span id="final-score">0</span>/3</p>
+                </div>
+            </div><button id="btn-trivia-back" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> RETURN TO HUB </button>
+        </div>
+    </div><!-- PAGE 7: Arsenal -->
+    <div id="page-arsenal" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-2xl mx-auto w-full space-y-6">
+            <div class="text-center">
+                <h2 class="font-military text-xl text-orange-400">THE ARSENAL</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Choose items that represent your bond</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="mission-card rounded-lg p-4 cursor-pointer hover:border-orange-500 transition-all arsenal-item"
+                    data-item="memory">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-military text-sm text-white">FAVORITE MEMORY</h4>
+                        <p class="font-typewriter text-xs text-gray-400 mt-1">The time we...</p>
+                    </div>
+                </div>
+                <div class="mission-card rounded-lg p-4 cursor-pointer hover:border-orange-500 transition-all arsenal-item"
+                    data-item="place">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-military text-sm text-white">SPECIAL PLACE</h4>
+                        <p class="font-typewriter text-xs text-gray-400 mt-1">Where it began...</p>
+                    </div>
+                </div>
+                <div class="mission-card rounded-lg p-4 cursor-pointer hover:border-orange-500 transition-all arsenal-item"
+                    data-item="song">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-pink-700 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-military text-sm text-white">OUR SONG</h4>
+                        <p class="font-typewriter text-xs text-gray-400 mt-1">The melody of us</p>
+                    </div>
+                </div>
+                <div class="mission-card rounded-lg p-4 cursor-pointer hover:border-orange-500 transition-all arsenal-item"
+                    data-item="dream">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-teal-700 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <svg class="w-6 h-6 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-military text-sm text-white">FUTURE DREAM</h4>
+                        <p class="font-typewriter text-xs text-gray-400 mt-1">Adventures ahead</p>
+                    </div>
+                </div>
+            </div>
+            <div id="arsenal-display" class="mission-card rounded-lg p-4 hidden">
+                <h4 class="font-military text-orange-400 mb-2">LOADOUT SELECTED</h4>
+                <p id="arsenal-text" class="font-typewriter text-gray-300"></p>
+            </div><button id="btn-arsenal-back" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> RETURN TO HUB </button>
+        </div>
+    </div>
+    <!-- PAGE: Loot Box Hunt -->
+    <div id="page-lootbox" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-4">
+            <div class="text-center mb-4">
+                <h2 class="font-military text-xl md:text-2xl text-orange-400">INTEL RECOVERY</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Locate all supply crates and recover classified intel
+                </p>
+                <div
+                    class="inline-flex items-center gap-2 bg-yellow-900/30 border border-yellow-500 px-4 py-2 rounded mt-2">
+                    <span class="font-hud text-yellow-400 text-sm">📦 CRATES FOUND: <span
+                            id="loot-collected">0</span>/8</span>
+                </div>
+            </div>
+
+            <!-- Jungle Map with Loot Boxes -->
+            <div class="relative rounded-lg overflow-hidden"
+                style="height: 500px; background: linear-gradient(to bottom, #1a3a1a 0%, #0d2a0d 50%, #0a1f0a 100%);">
+                <!-- Terrain Features -->
+                <div class="absolute inset-0">
+                    <!-- Mountains -->
+                    <svg class="absolute" style="top: 5%; left: 10%;" width="80" height="60" viewBox="0 0 80 60">
+                        <polygon points="40,10 10,60 70,60" fill="#3a4a3a" stroke="#2a3a2a" stroke-width="2" />
+                        <polygon points="40,10 25,40 55,40" fill="#4a5a4a" />
+                    </svg>
+
+                    <!-- River -->
+                    <svg class="absolute w-full" style="top: 40%; height: 60px;" viewBox="0 0 400 60">
+                        <path d="M0,30 Q100,20 200,30 T400,30" fill="none" stroke="#4a7a8a" stroke-width="25"
+                            opacity="0.6" />
+                        <path d="M0,30 Q100,25 200,30 T400,30" fill="none" stroke="#6a9aaa" stroke-width="15"
+                            opacity="0.4" />
+                    </svg>
+
+                    <!-- Trees scattered around -->
+                    <svg class="absolute w-16 h-20" style="top: 25%; left: 70%;" viewBox="0 0 64 96" fill="#2d5a3d">
+                        <ellipse cx="32" cy="30" rx="28" ry="25" />
+                        <rect x="28" y="45" width="8" height="30" fill="#4a3728" />
+                    </svg>
+
+                    <svg class="absolute w-14 h-18" style="top: 60%; left: 35%;" viewBox="0 0 64 96" fill="#1e5631">
+                        <ellipse cx="32" cy="28" rx="24" ry="22" />
+                        <rect x="29" y="40" width="6" height="25" fill="#4e342e" />
+                    </svg>
+
+                    <svg class="absolute w-12 h-16" style="top: 15%; left: 85%;" viewBox="0 0 64 96" fill="#388e3c">
+                        <ellipse cx="32" cy="25" rx="22" ry="20" />
+                        <rect x="29" y="38" width="6" height="22" fill="#5d4037" />
+                    </svg>
+                </div>
+
+                <!-- Loot Boxes (Supply Crates) -->
+                <!-- Box 1: Mountain Peak -->
+                <div class="loot-box absolute" style="top: 8%; left: 15%;" data-box="1">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">1</text>
+                    </svg>
+                </div>
+
+                <!-- Box 2: River Crossing -->
+                <div class="loot-box absolute" style="top: 42%; left: 50%;" data-box="2">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">2</text>
+                    </svg>
+                </div>
+
+                <!-- Box 3: Jungle Depths -->
+                <div class="loot-box absolute" style="top: 65%; left: 25%;" data-box="3">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">3</text>
+                    </svg>
+                </div>
+
+                <!-- Box 4: Hidden Cave -->
+                <div class="loot-box absolute" style="top: 28%; left: 8%;" data-box="4">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">4</text>
+                    </svg>
+                </div>
+
+                <!-- Box 5: Watchtower -->
+                <div class="loot-box absolute" style="top: 18%; left: 75%;" data-box="5">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">5</text>
+                    </svg>
+                </div>
+
+                <!-- Box 6: Ancient Ruins -->
+                <div class="loot-box absolute" style="top: 52%; left: 80%;" data-box="6">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">6</text>
+                    </svg>
+                </div>
+
+                <!-- Box 7: Sunset Ridge -->
+                <div class="loot-box absolute" style="top: 75%; left: 65%;" data-box="7">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">7</text>
+                    </svg>
+                </div>
+
+                <!-- Box 8: Secret Base -->
+                <div class="loot-box absolute" style="top: 35%; left: 40%;" data-box="8">
+                    <svg width="40" height="45" viewBox="0 0 40 45">
+                        <rect x="5" y="15" width="30" height="25" fill="#6d5d4b" stroke="#4a3728" stroke-width="2" />
+                        <rect x="5" y="15" width="30" height="3" fill="#4a3728" />
+                        <rect x="5" y="30" width="30" height="3" fill="#4a3728" />
+                        <rect x="18" y="15" width="4" height="25" fill="#4a3728" />
+                        <circle cx="20" cy="27" r="3" fill="#ffd700" />
+                        <text x="20" y="12" font-size="8" fill="#ff5722" text-anchor="middle"
+                            font-weight="bold">8</text>
+                    </svg>
+                </div>
+            </div>
+
+            <button id="btn-lootbox-back" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);">
+                RETURN TO HUB
+            </button>
+        </div>
+    </div>
+
+    <!-- Loot Modal -->
+    <div id="loot-modal" class="loot-modal">
+        <div class="polaroid max-w-md w-full bg-gradient-to-b from-gray-100 to-gray-200 p-6 rounded-lg shadow-2xl"
+            style="transform: rotate(-2deg);">
+            <!-- Polaroid Photo Style -->
+            <div class="bg-white p-4 mb-4 shadow-inner">
+                <div class="bg-gradient-to-br from-orange-100 to-yellow-50 p-6 border-4 border-white shadow-md">
+                    <div class="text-center mb-4">
+                        <div class="inline-block bg-red-600 px-3 py-1 transform -rotate-1 mb-2">
+                            <span class="font-military text-xs text-white tracking-wider">CLASSIFIED INTEL</span>
+                        </div>
+                    </div>
+
+                    <h3 id="loot-location" class="font-military text-amber-900 text-sm mb-3 text-center"></h3>
+
+                    <div class="bg-white/70 p-4 rounded border-2 border-dashed border-amber-700">
+                        <p id="loot-message" class="font-typewriter text-amber-900 text-center leading-relaxed"></p>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <svg class="w-12 h-12 mx-auto text-pink-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center font-typewriter text-gray-700 text-sm mb-4">
+                — From Tanisha with love ♥
+            </div>
+
+            <button id="close-loot-modal"
+                class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-military py-3 rounded hover:from-orange-600 hover:to-red-600 transition-all">
+                CLOSE [X]
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Loot box intel messages
+        const lootIntel = {
+            1: { location: "MOUNTAIN PEAK", message: "You are my legendary partner. Together we've climbed every mountain and conquered every challenge. You're my hero. ❤️" },
+            2: { location: "RIVER CROSSING", message: "My favorite mission is loving you. Every moment with you is an adventure I never want to end. You make life beautiful. 💕" },
+            3: { location: "JUNGLE DEPTHS", message: "You make every day an adventure. Even the ordinary becomes extraordinary when I'm with you. You're my everything. 🌟" },
+            4: { location: "HIDDEN CAVE", message: "My heart's coordinates always point to you. No matter where life takes us, you're my true north and my home. 🧭" },
+            5: { location: "WATCHTOWER", message: "You're the treasure I'll always protect. Your happiness and dreams mean the world to me. I've got your six, always. 🛡️" },
+            6: { location: "ANCIENT RUINS", message: "Together we're unstoppable. You and me against the world, building our empire of love and laughter. Forever teammates. 💪" },
+            7: { location: "SUNSET RIDGE", message: "You brighten my darkest jungles. Your smile is the light that guides me through any storm. You're my sunshine. ☀️" },
+            8: { location: "SECRET BASE", message: "My player 2 forever. Life is the best co-op game with you by my side. GG, my love. Let's keep playing forever. 🎮" }
+        };
+
+        let collectedBoxes = new Set();
+
+        // Loot box functionality
+        document.querySelectorAll('.loot-box').forEach(box => {
+            box.addEventListener('click', function () {
+                const boxId = this.dataset.box;
+
+                if (collectedBoxes.has(boxId)) return;
+
+                collectedBoxes.add(boxId);
+                this.classList.add('collected');
+
+                // Update counter
+                document.getElementById('loot-collected').textContent = collectedBoxes.size;
+
+                // Show modal with intel
+                const intel = lootIntel[boxId];
+                document.getElementById('loot-location').textContent = intel.location;
+                document.getElementById('loot-message').textContent = intel.message;
+                document.getElementById('loot-modal').classList.add('active');
+
+                // Play success sound
+                if (typeof AudioSystem !== 'undefined') {
+                    AudioSystem.playSuccess();
+                }
+
+                // Check if all collected
+                if (collectedBoxes.size === 8 && typeof gameState !== 'undefined') {
+                    if (!gameState.lootboxComplete) {
+                        gameState.lootboxComplete = true;
+                        updateXP(40);
+                        updateGameStatus();
+
+                    }
+                }
+            });
+        });
+
+        // Close modal
+        document.getElementById('close-loot-modal').addEventListener('click', () => {
+            document.getElementById('loot-modal').classList.remove('active');
+        });
+
+        // Back button
+        document.getElementById('btn-lootbox-back').addEventListener('click', () => {
+            showPage('page-games');
+        });
+    </script>
+
+    </div><!-- PAGE 8: Map -->
+    <div id="page-map" class="page flex-col h-full pt-16 pb-8 px-4 overflow-auto">
+        <div class="max-w-4xl mx-auto w-full space-y-4">
+            <div class="text-center">
+                <h2 class="font-military text-xl md:text-2xl text-orange-400">MAP TO MY HEART</h2>
+                <p class="font-typewriter text-gray-400 text-sm">Territories conquered together</p>
+            </div>
+            <div class="map-container rounded-lg p-4 relative" style="min-height: 350px;"><!-- Topographical lines -->
+                <svg class="absolute inset-0 w-full h-full opacity-20" viewbox="0 0 400 300">
+                    <path d="M0 50 Q100 30 200 50 T400 50" stroke="#5d4e37" fill="none" stroke-width="1" />
+                    <path d="M0 100 Q150 80 250 100 T400 100" stroke="#5d4e37" fill="none" stroke-width="1" />
+                    <path d="M0 150 Q80 130 180 150 T400 150" stroke="#5d4e37" fill="none" stroke-width="1" />
+                    <path d="M0 200 Q120 180 220 200 T400 200" stroke="#5d4e37" fill="none" stroke-width="1" />
+                    <path d="M0 250 Q100 230 200 250 T400 250" stroke="#5d4e37" fill="none" stroke-width="1" />
+                </svg><!-- Map Markers -->
+                <div class="relative z-10 h-full" style="min-height: 300px;"><!-- Marker 1 -->
+                    <div class="absolute map-marker cursor-pointer group" style="top: 15%; left: 20%;">
+                        <div
+                            class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                            <svg class="w-4 h-4 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute left-10 top-0 bg-gray-900 px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <p class="font-military text-xs text-orange-400">FIRST MEETING</p>
+                            <p class="font-typewriter text-xs text-gray-300">Where it all began</p>
+                        </div>
+                    </div><!-- Marker 2 -->
+                    <div class="absolute map-marker cursor-pointer group" style="top: 40%; left: 55%;">
+                        <div
+                            class="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                            <svg class="w-4 h-4 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute left-10 top-0 bg-gray-900 px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <p class="font-military text-xs text-orange-400">BIG MILESTONE</p>
+                            <p class="font-typewriter text-xs text-gray-300">A moment to remember</p>
+                        </div>
+                    </div><!-- Marker 3 -->
+                    <div class="absolute map-marker cursor-pointer group" style="top: 65%; left: 30%;">
+                        <div
+                            class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                            <svg class="w-4 h-4 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute left-10 top-0 bg-gray-900 px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <p class="font-military text-xs text-orange-400">INSIDE JOKE</p>
+                            <p class="font-typewriter text-xs text-gray-300">Only we understand</p>
+                        </div>
+                    </div><!-- Marker 4 -->
+                    <div class="absolute map-marker cursor-pointer group" style="top: 25%; left: 75%;">
+                        <div
+                            class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                            <svg class="w-4 h-4 text-white" viewbox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z" />
+                            </svg>
+                        </div>
+                        <div
+                            class="absolute right-10 top-0 bg-gray-900 px-3 py-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <p class="font-military text-xs text-orange-400">FUTURE ADVENTURE</p>
+                            <p class="font-typewriter text-xs text-gray-300">Coming soon...</p>
+                        </div>
+                    </div>
+                </div><!-- Legend -->
+                <div class="absolute bottom-2 right-2 bg-gray-900/90 p-3 rounded text-xs">
+                    <p class="font-military text-gray-400 mb-2">LEGEND</p>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-red-600 rounded-full"></div><span
+                                class="font-typewriter text-gray-300">First Meetings</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-yellow-600 rounded-full"></div><span
+                                class="font-typewriter text-gray-300">Big Milestones</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-green-600 rounded-full"></div><span
+                                class="font-typewriter text-gray-300">Inside Jokes</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-purple-600 rounded-full"></div><span
+                                class="font-typewriter text-gray-300">Future Adventures</span>
+                        </div>
+                    </div>
+                </div>
+            </div><button id="btn-map-back" class="btn-tactical w-full py-3 rounded"
+                style="background: linear-gradient(180deg, #455a64 0%, #37474f 100%);"> RETURN TO BRIEFING </button>
+        </div>
+    </div><!-- Victory Page -->
+    <div id="page-victory" class="page flex-col items-center justify-center h-full p-4 relative">
+        <div class="absolute inset-0 sunset-overlay"></div>
+        <div class="absolute inset-0"
+            style="background: radial-gradient(circle at center, rgba(255, 152, 0, 0.2) 0%, transparent 70%);"></div>
+        <div class="relative z-10 text-center max-w-lg">
+            <div class="mb-6">
+                <svg class="w-24 h-24 mx-auto text-yellow-400 animate-pulse" viewbox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+            </div>
+            <h1 class="font-military text-3xl md:text-4xl text-orange-400 mb-4">MISSION COMPLETE</h1>
+            <p class="font-typewriter text-gray-300 text-lg mb-6">Happy Birthday, <span id="victory-name"
+                    class="text-orange-400 font-bold">MRUDUL</span>!</p>
+            <p class="font-typewriter text-gray-400 mb-8">You've proven yourself as a true legend. May this year bring
+                you endless adventures, joy, and victories.</p>
+            <div class="mission-card rounded-lg p-6 mb-6">
+                <h3 class="font-military text-orange-400 mb-3">FINAL STATS</h3>
+                <div class="space-y-2 font-hud text-sm">
+                    <div class="flex justify-between"><span class="text-gray-400">Total XP Earned</span> <span
+                            id="final-xp" class="text-yellow-400">0</span>
+                    </div>
+                    <div class="flex justify-between"><span class="text-gray-400">Missions Completed</span> <span
+                            id="final-missions" class="text-green-400">0/4</span>
+                    </div>
+                    <div class="flex justify-between"><span class="text-gray-400">Legend Status</span> <span
+                            class="text-orange-400">CONFIRMED</span>
+                    </div>
+                </div>
+            </div><button id="btn-restart" class="btn-tactical px-8 py-3 rounded"> REPLAY MISSION </button>
+        </div>
+    </div>
+    <script>
+        const defaultConfig = {
+            hero_name: 'MRUDUL',
+            username: 'farxernity',
+            access_code: '12012004',
+            mission_title: 'CELEBRATE THE LEGEND OF MRUDUL',
+            personal_message: 'On this day, a legend was born. Through every mission, every challenge, and every victory - you\'ve proven yourself to be the most extraordinary person in all of Yara.',
+            background_color: '#0a1f0a',
+            accent_color: '#ff5722',
+            text_color: '#ffffff',
+            card_color: '#2a2a2a',
+            highlight_color: '#ff9800'
+        };
+
+        let gameState = {
+            xp: 0,
+            stealthComplete: false,
+            wildlifeComplete: false,
+            triviaComplete: false,
+            arsenalComplete: false,
+            shootingComplete: false,
+            lootboxComplete: false,
+            triviaIndex: 0,
+            triviaScore: 0,
+            targetsHit: 0,
+            shootingActive: false,
+            timerSeconds: 0,
+            timerInterval: null
+        };
+
+
+
+        // 22 unique outpost scenes with varied target positions
+        const outpostScenes = [
+            { name: 'watchtower', pos: { top: '18%', left: '72%' }, bg: 'linear-gradient(to bottom, #2a3a2a 0%, #1a2a1a 50%, #0d1f0d 100%)' },
+            { name: 'crates', pos: { top: '48%', left: '22%' }, bg: 'linear-gradient(135deg, #1a2a1a 0%, #2a3a2a 50%, #1a2a1a 100%)' },
+            { name: 'jungle', pos: { top: '32%', left: '83%' }, bg: 'linear-gradient(to bottom, #1a3a1a 0%, #0d2a0d 100%)' },
+            { name: 'fence', pos: { top: '42%', left: '58%' }, bg: 'linear-gradient(to right, #1a2a1a 0%, #2a3a2a 100%)' },
+            { name: 'sandbags', pos: { top: '58%', left: '28%' }, bg: 'linear-gradient(to bottom, #2a3a2a 0%, #1a2a1a 100%)' },
+            { name: 'tower-base', pos: { top: '65%', left: '72%' }, bg: 'linear-gradient(135deg, #0d1f0d 0%, #1a3a1a 100%)' },
+            { name: 'roof', pos: { top: '15%', left: '38%' }, bg: 'linear-gradient(to top, #1a2a1a 0%, #2a3a2a 100%)' },
+            { name: 'doorway', pos: { top: '50%', left: '48%' }, bg: 'linear-gradient(to bottom, #2a3a2a 0%, #0d1f0d 100%)' },
+            { name: 'tree', pos: { top: '28%', left: '18%' }, bg: 'linear-gradient(135deg, #1a3a1a 0%, #0d2a0d 100%)' },
+            { name: 'vehicle', pos: { top: '55%', left: '78%' }, bg: 'linear-gradient(to right, #2a3a2a 0%, #1a2a1a 100%)' },
+            { name: 'corner', pos: { top: '40%', left: '15%' }, bg: 'linear-gradient(to bottom, #1a2a1a 0%, #2a3a2a 100%)' },
+            { name: 'balcony', pos: { top: '22%', left: '62%' }, bg: 'linear-gradient(135deg, #2a3a2a 0%, #1a2a1a 100%)' },
+            { name: 'storage', pos: { top: '60%', left: '42%' }, bg: 'linear-gradient(to bottom, #0d1f0d 0%, #1a3a1a 100%)' },
+            { name: 'ladder', pos: { top: '38%', left: '52%' }, bg: 'linear-gradient(to right, #1a3a1a 0%, #2a3a2a 100%)' },
+            { name: 'rocks', pos: { top: '62%', left: '32%' }, bg: 'linear-gradient(135deg, #1a2a1a 0%, #0d1f0d 100%)' },
+            { name: 'wall', pos: { top: '45%', left: '85%' }, bg: 'linear-gradient(to bottom, #2a3a2a 0%, #1a2a1a 100%)' },
+            { name: 'window', pos: { top: '30%', left: '45%' }, bg: 'linear-gradient(to top, #1a2a1a 0%, #2a3a2a 100%)' },
+            { name: 'alley', pos: { top: '52%', left: '25%' }, bg: 'linear-gradient(to right, #0d1f0d 0%, #1a3a1a 100%)' },
+            { name: 'rooftop', pos: { top: '12%', left: '75%' }, bg: 'linear-gradient(135deg, #2a3a2a 0%, #1a2a1a 100%)' },
+            { name: 'bushes', pos: { top: '68%', left: '55%' }, bg: 'linear-gradient(to bottom, #1a3a1a 0%, #0d2a0d 100%)' },
+            { name: 'pipes', pos: { top: '48%', left: '38%' }, bg: 'linear-gradient(to right, #1a2a1a 0%, #2a3a2a 100%)' },
+            { name: 'final', pos: { top: '35%', left: '65%' }, bg: 'linear-gradient(135deg, #1a3a1a 0%, #0d1f0d 100%)' }
+        ];
+
+        const triviaQuestions = [
+            {
+                question: "What's the secret to a perfect birthday?",
+                answers: ["Cake", "Friends", "Love", "All of the above"],
+                correct: 3
+            },
+            {
+                question: "In Far Cry, what's the best way to approach a mission?",
+                answers: ["Guns blazing", "Stealth", "With a friend", "All strategies work"],
+                correct: 3
+            },
+            {
+                question: "What makes today special?",
+                answers: ["It's just Monday", "A legend was born", "Nothing much", "Regular day"],
+                correct: 1
+            }
+        ];
+
+        const arsenalDescriptions = {
+            memory: "The memory vault is unlocked. Every laugh, every adventure, every quiet moment - they're all stored here, ready to be relived.",
+            place: "That special location where your story began. The coordinates are forever marked in your heart's GPS.",
+            song: "The soundtrack of your journey together. Every note carries a thousand words.",
+            dream: "The future stretches before you, full of uncharted territories waiting to be explored together."
+        };
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            if (pageId !== 'page-login') {
+                document.getElementById('hud').classList.remove('hidden');
+            } else {
+                document.getElementById('hud').classList.add('hidden');
+            }
+        }
+
+        function updateXP(amount) {
+            gameState.xp += amount;
+            const fill = document.getElementById('xp-fill');
+            const text = document.getElementById('xp-text');
+            fill.style.width = `${Math.min(gameState.xp, 215)}%`;
+            text.textContent = `${gameState.xp}/215`;
+
+            if (gameState.xp >= 215) {
+                showPage('page-victory');
+                document.getElementById('final-xp').textContent = gameState.xp;
+                const completed = [gameState.shootingComplete, gameState.stealthComplete, gameState.wildlifeComplete, gameState.triviaComplete, gameState.arsenalComplete, gameState.lootboxComplete].filter(Boolean).length;
+                document.getElementById('final-missions').textContent = `${completed}/6`; document.getElementById('final-missions').textContent = `${completed}/5`;
+            }
+        }
+
+        function updateGameStatus() {
+            document.getElementById('shooting-status').textContent = gameState.shootingComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('shooting-status').className = `font-hud text-xs ${gameState.shootingComplete ? 'text-green-400' : 'text-gray-500'}`;
+
+            document.getElementById('stealth-status').textContent = gameState.stealthComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('stealth-status').className = `font-hud text-xs ${gameState.stealthComplete ? 'text-green-400' : 'text-gray-500'}`;
+
+            document.getElementById('wildlife-status').textContent = gameState.wildlifeComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('wildlife-status').className = `font-hud text-xs ${gameState.wildlifeComplete ? 'text-green-400' : 'text-gray-500'}`;
+
+            document.getElementById('trivia-status').textContent = gameState.triviaComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('trivia-status').className = `font-hud text-xs ${gameState.triviaComplete ? 'text-green-400' : 'text-gray-500'}`;
+
+            document.getElementById('arsenal-status').textContent = gameState.arsenalComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('arsenal-status').className = `font-hud text-xs ${gameState.arsenalComplete ? 'text-green-400' : 'text-gray-500'}`;
+
+            document.getElementById('lootbox-status').textContent = gameState.lootboxComplete ? 'COMPLETE ✓' : 'INCOMPLETE';
+            document.getElementById('lootbox-status').className = `font-hud text-xs ${gameState.lootboxComplete ? 'text-green-400' : 'text-gray-500'}`;
+        }
+
+        function startTimer() {
+            gameState.timerSeconds = 0;
+            if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+
+            gameState.timerInterval = setInterval(() => {
+                gameState.timerSeconds++;
+                const remaining = 60 - gameState.timerSeconds;
+
+                if (remaining <= 0) {
+                    stopTimer();
+                    gameState.shootingActive = false;
+                    AudioSystem.playFailure();
+                    document.getElementById('timer-display').textContent = '00:00';
+                    document.getElementById('timer-display').style.color = '#ef4444';
+
+                    // Show failure message
+                    const targetArea = document.getElementById('shooting-target-area');
+                    targetArea.innerHTML = `
+            <div class="absolute inset-0 flex items-center justify-center bg-black/80">
+              <div class="text-center">
+                <svg class="w-20 h-20 mx-auto mb-4 text-red-500" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+                <h3 class="font-military text-2xl text-red-400 mb-2">MISSION FAILED</h3>
+                <p class="font-typewriter text-gray-300 mb-4">Time ran out! You eliminated ${gameState.targetsHit}/22 targets.</p>
+                <button id="retry-shooting" class="btn-tactical px-6 py-2 rounded">RETRY MISSION</button>
+              </div>
+            </div>
+          `;
+
+                    document.getElementById('retry-shooting').addEventListener('click', () => {
+                        gameState.targetsHit = 0;
+                        gameState.shootingActive = false;
+                        document.getElementById('target-count').textContent = '0';
+                        document.getElementById('timer-display').textContent = '00:00';
+                        document.getElementById('timer-display').style.color = '#ff9800';
+                        createOutpostScene(0);
+                    });
+
+                    return;
+                }
+
+                const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
+                const secs = (remaining % 60).toString().padStart(2, '0');
+                document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+
+                // Change color when time is running out
+                if (remaining <= 10) {
+                    document.getElementById('timer-display').style.color = '#ef4444';
+                } else if (remaining <= 20) {
+                    document.getElementById('timer-display').style.color = '#f59e0b';
+                } else {
+                    document.getElementById('timer-display').style.color = '#ff9800';
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = null;
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function createOutpostScene(sceneIndex) {
+            const scene = outpostScenes[sceneIndex];
+            const container = document.getElementById('outpost-scene-container');
+
+            container.style.background = scene.bg;
+            container.innerHTML = `
+        <div class="absolute inset-0">
+          <!-- Varied jungle elements based on scene -->
+          ${sceneIndex % 3 === 0 ? `
+            <svg class="absolute w-20 h-28" style="top: 15%; left: 8%;" viewBox="0 0 64 96" fill="#1a472a">
+              <ellipse cx="32" cy="30" rx="28" ry="25"/>
+              <ellipse cx="32" cy="50" rx="24" ry="22"/>
+              <rect x="28" y="60" width="8" height="36" fill="#4a3728"/>
+            </svg>
+          ` : ''}
+          
+          ${sceneIndex % 2 === 0 ? `
+            <svg class="absolute" style="bottom: 20%; right: 12%;" width="100" height="50" viewBox="0 0 100 50">
+              <ellipse cx="25" cy="38" rx="24" ry="12" fill="#6d5d4b"/>
+              <ellipse cx="75" cy="38" rx="24" ry="12" fill="#7d6d5b"/>
+              <ellipse cx="50" cy="25" rx="24" ry="12" fill="#8d7d6b"/>
+            </svg>
+          ` : ''}
+          
+          ${sceneIndex % 4 === 0 ? `
+            <svg class="absolute" style="top: 12%; right: 10%;" width="80" height="120" viewBox="0 0 80 180">
+              <rect x="10" y="120" width="8" height="60" fill="#5d4e37"/>
+              <rect x="62" y="120" width="8" height="60" fill="#5d4e37"/>
+              <rect x="35" y="120" width="10" height="60" fill="#5d4e37"/>
+              <rect x="5" y="80" width="70" height="40" fill="#4a3728" stroke="#3a2718" stroke-width="2"/>
+              <rect x="0" y="60" width="80" height="20" fill="#5d4e37"/>
+              <polygon points="5,60 40,30 75,60" fill="#3a2718"/>
+            </svg>
+          ` : ''}
+          
+          ${sceneIndex % 3 === 1 ? `
+            <svg class="absolute w-full" style="bottom: 30%; height: 20px;" viewBox="0 0 800 20">
+              <line x1="0" y1="10" x2="800" y2="10" stroke="#666" stroke-width="2"/>
+              <path d="M0,10 L5,5 L10,10 L15,5 L20,10" stroke="#888" fill="none" stroke-width="1" opacity="0.7"/>
+            </svg>
+          ` : ''}
+          
+          <svg class="absolute bottom-0 w-full h-32 opacity-40" viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <path d="M0,100 Q150,60 300,100 T600,100 T900,100 T1200,100 L1200,200 L0,200 Z" fill="#1a3a1a"/>
+            <path d="M0,130 Q200,90 400,130 T800,130 T1200,130 L1200,200 L0,200 Z" fill="#0d2a0d"/>
+          </svg>
+        </div>
+        
+        <div id="shooting-target-area" class="absolute inset-0"></div>
+        
+        <div class="crosshair absolute pointer-events-none" id="crosshair" style="display: none;">
+          <svg width="40" height="40" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="15" stroke="#ff5722" stroke-width="2" fill="none" opacity="0.8"/>
+            <line x1="20" y1="5" x2="20" y2="15" stroke="#ff5722" stroke-width="2" opacity="0.8"/>
+            <line x1="20" y1="25" x2="20" y2="35" stroke="#ff5722" stroke-width="2" opacity="0.8"/>
+            <line x1="5" y1="20" x2="15" y2="20" stroke="#ff5722" stroke-width="2" opacity="0.8"/>
+            <line x1="25" y1="20" x2="35" y2="20" stroke="#ff5722" stroke-width="2" opacity="0.8"/>
+            <circle cx="20" cy="20" r="2" fill="#ff5722" opacity="0.8"/>
+          </svg>
+        </div>
+      `;
+
+            const targetArea = document.getElementById('shooting-target-area');
+            targetArea.addEventListener('mousemove', (e) => {
+                if (!gameState.shootingActive) return;
+                const crosshair = document.getElementById('crosshair');
+                const rect = targetArea.getBoundingClientRect();
+                crosshair.style.left = (e.clientX - rect.left - 20) + 'px';
+                crosshair.style.top = (e.clientY - rect.top - 20) + 'px';
+            });
+        }
+
+        function createTarget(sceneIndex) {
+            const scene = outpostScenes[sceneIndex];
+            const target = document.createElement('div');
+            target.className = 'enemy-target absolute';
+            target.style.top = scene.pos.top;
+            target.style.left = scene.pos.left;
+            target.innerHTML = `
+        <svg width="45" height="55" viewBox="0 0 45 55">
+          <ellipse cx="22.5" cy="48" rx="7" ry="4" fill="#1a1a1a" opacity="0.4"/>
+          <rect x="18" y="28" width="9" height="20" fill="#3a3a3a"/>
+          <circle cx="22.5" cy="22" r="11" fill="#d32f2f"/>
+          <circle cx="20" cy="19" r="2.5" fill="#1a1a1a"/>
+          <circle cx="25" cy="19" r="2.5" fill="#1a1a1a"/>
+          <path d="M17 26 Q22.5 30 28 26" stroke="#1a1a1a" fill="none" stroke-width="2"/>
+          <circle cx="22.5" cy="22" r="14" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.2"/>
+          <circle cx="22.5" cy="22" r="9" fill="none" stroke="#ff5722" stroke-width="1" opacity="0.4"/>
+        </svg>
+      `;
+
+            let targetClicked = false;
+
+            // Auto-disappear after 5 seconds
+            const disappearTimer = setTimeout(() => {
+                if (!targetClicked && gameState.shootingActive) {
+                    target.style.transition = 'opacity 0.3s ease';
+                    target.style.opacity = '0';
+                    setTimeout(() => {
+                        target.remove();
+                        if (gameState.shootingActive) {
+                            createOutpostScene(gameState.targetsHit);
+                            setTimeout(() => {
+                                const newTarget = createTarget(gameState.targetsHit);
+                                document.getElementById('shooting-target-area').appendChild(newTarget);
+                            }, 200);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+
+            target.addEventListener('click', function () {
+                if (!gameState.shootingActive || targetClicked) return;
+
+                targetClicked = true;
+                clearTimeout(disappearTimer);
+                AudioSystem.playShoot();
+
+                this.classList.add('target-hit');
+                gameState.targetsHit++;
+                document.getElementById('target-count').textContent = gameState.targetsHit;
+
+                setTimeout(() => {
+                    this.remove();
+                    if (gameState.targetsHit < 22) {
+                        createOutpostScene(gameState.targetsHit);
+                        setTimeout(() => {
+                            const newTarget = createTarget(gameState.targetsHit);
+                            document.getElementById('shooting-target-area').appendChild(newTarget);
+                        }, 200);
+                    } else {
+                        gameState.shootingActive = false;
+                        stopTimer();
+                        AudioSystem.playSuccess();
+                        if (!gameState.shootingComplete) {
+                            gameState.shootingComplete = true;
+                            updateXP(75);
+                            updateGameStatus();
+                        }
+                        const config = window.elementSdk?.config || defaultConfig;
+                        document.getElementById('shooting-hero-name').textContent = config.hero_name || defaultConfig.hero_name;
+                        document.getElementById('final-time').textContent = formatTime(gameState.timerSeconds);
+                        showPage('page-shooting-complete');
+                    }
+                }, 400);
+            });
+
+            return target;
+        }
+
+        function loadTriviaQuestion() {
+            if (gameState.triviaIndex >= triviaQuestions.length) {
+                document.getElementById('trivia-question').classList.add('hidden');
+                document.getElementById('trivia-complete').classList.remove('hidden');
+                document.getElementById('final-score').textContent = gameState.triviaScore;
+
+                if (!gameState.triviaComplete) {
+                    gameState.triviaComplete = true;
+                    updateXP(50);
+                    updateGameStatus();
+                }
+                return;
+            }
+
+            const q = triviaQuestions[gameState.triviaIndex];
+            document.getElementById('q-current').textContent = gameState.triviaIndex + 1;
+            document.getElementById('q-text').textContent = q.question;
+
+            const answersDiv = document.getElementById('trivia-answers');
+            answersDiv.innerHTML = '';
+
+            q.answers.forEach((answer, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full p-3 rounded text-left font-typewriter text-gray-300';
+                btn.innerHTML = `<span class="text-orange-400 mr-2">${String.fromCharCode(65 + i)}.</span> ${answer}`;
+                btn.addEventListener('click', () => {
+                    if (i === q.correct) {
+                        gameState.triviaScore++;
+                        document.getElementById('trivia-score').textContent = gameState.triviaScore;
+                    }
+                    gameState.triviaIndex++;
+                    loadTriviaQuestion();
+                });
+                answersDiv.appendChild(btn);
+            });
+        }
+
+        async function onConfigChange(config) {
+            document.getElementById('hud-hero-name').textContent = config.hero_name || defaultConfig.hero_name;
+            document.getElementById('mission-title-display').textContent = config.mission_title || defaultConfig.mission_title;
+            document.getElementById('intel-hero-name').textContent = config.hero_name || defaultConfig.hero_name;
+            document.getElementById('personal-message-display').textContent = config.personal_message || defaultConfig.personal_message;
+            document.getElementById('victory-name').textContent = config.hero_name || defaultConfig.hero_name;
+
+            document.body.style.setProperty('--accent-color', config.accent_color || defaultConfig.accent_color);
+        }
+
+        // Initialize SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => window.elementSdk.setConfig({ background_color: value })
+                        },
+                        {
+                            get: () => config.card_color || defaultConfig.card_color,
+                            set: (value) => window.elementSdk.setConfig({ card_color: value })
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => window.elementSdk.setConfig({ text_color: value })
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => window.elementSdk.setConfig({ accent_color: value })
+                        },
+                        {
+                            get: () => config.highlight_color || defaultConfig.highlight_color,
+                            set: (value) => window.elementSdk.setConfig({ highlight_color: value })
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['hero_name', config.hero_name || defaultConfig.hero_name],
+                    ['username', config.username || defaultConfig.username],
+                    ['access_code', config.access_code || defaultConfig.access_code],
+                    ['mission_title', config.mission_title || defaultConfig.mission_title],
+                    ['personal_message', config.personal_message || defaultConfig.personal_message]
+                ])
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('btn-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            const config = window.elementSdk?.config || defaultConfig;
+            const username = document.getElementById('login-username').value.toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const expectedUsername = (config.username || defaultConfig.username).toLowerCase();
+            const expectedPassword = config.access_code || defaultConfig.access_code;
+
+            if (username === expectedUsername && password === expectedPassword) {
+                showPage('page-mission');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('login-error').classList.add('hidden');
+                }, 3000);
+            }
+        });
+
+        document.getElementById('btn-to-games').addEventListener('click', () => showPage('page-games'));
+        document.getElementById('btn-to-map').addEventListener('click', () => showPage('page-map'));
+        document.getElementById('btn-back-mission').addEventListener('click', () => showPage('page-mission'));
+        document.getElementById('btn-map-back').addEventListener('click', () => showPage('page-mission'));
+
+        // Game navigation
+        document.getElementById('game-shooting').addEventListener('click', () => {
+            gameState.targetsHit = 0;
+            gameState.shootingActive = false;
+            gameState.timerSeconds = 0;
+            document.getElementById('target-count').textContent = '0';
+            document.getElementById('timer-display').textContent = '00:60';
+            document.getElementById('timer-display').style.color = '#ff9800';
+            createOutpostScene(0);
+            showPage('page-shooting');
+        });
+
+        document.getElementById('game-stealth').addEventListener('click', () => showPage('page-stealth'));
+        document.getElementById('game-wildlife').addEventListener('click', () => showPage('page-wildlife'));
+        document.getElementById('game-trivia').addEventListener('click', () => {
+            gameState.triviaIndex = 0;
+            gameState.triviaScore = 0;
+            document.getElementById('trivia-score').textContent = '0';
+            document.getElementById('trivia-question').classList.remove('hidden');
+            document.getElementById('trivia-complete').classList.add('hidden');
+            loadTriviaQuestion();
+            showPage('page-trivia');
+        });
+        document.getElementById('game-arsenal').addEventListener('click', () => showPage('page-arsenal'));
+        document.getElementById('game-lootbox').addEventListener('click', () => showPage('page-lootbox'));
+
+        // Back buttons
+        document.getElementById('btn-back-games').addEventListener('click', () => showPage('page-games'));
+        document.getElementById('btn-shooting-back').addEventListener('click', () => {
+            gameState.shootingActive = false;
+            stopTimer();
+            document.getElementById('crosshair').style.display = 'none';
+
+            showPage('page-games');
+        });
+        document.getElementById('btn-shooting-complete-back').addEventListener('click', () => showPage('page-games'));
+        document.getElementById('btn-wildlife-back').addEventListener('click', () => showPage('page-games'));
+        document.getElementById('btn-trivia-back').addEventListener('click', () => {
+            showPage('page-games');
+            updateGameStatus(); // Refresh status display
+        });
+        document.getElementById('btn-arsenal-back').addEventListener('click', () => showPage('page-games'));
+
+        // Shooting Gallery
+        document.getElementById('btn-shooting-start').addEventListener('click', () => {
+            gameState.shootingActive = true;
+            gameState.targetsHit = 0;
+            document.getElementById('target-count').textContent = '0';
+
+            createOutpostScene(0);
+            startTimer();
+
+            setTimeout(() => {
+                const target = createTarget(0);
+                document.getElementById('shooting-target-area').appendChild(target);
+                document.getElementById('crosshair').style.display = 'block';
+            }, 300);
+        });
+
+        // Stealth game
+        document.getElementById('radio-tower').addEventListener('click', function () {
+            this.classList.add('found');
+            AudioSystem.playSuccess();
+            document.getElementById('stealth-hint').innerHTML = '<span class="text-green-400 font-military">RADIO TOWER FOUND! +25 XP</span>';
+
+            if (!gameState.stealthComplete) {
+                gameState.stealthComplete = true;
+                updateXP(25);
+                updateGameStatus();
+            }
+        });
+
+        // Wildlife game
+        document.querySelectorAll('#wildlife-choices button').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const choice = this.dataset.choice;
+                const resultDiv = document.getElementById('wildlife-result');
+                document.getElementById('wildlife-choices').classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+
+                if (choice === 'tame') {
+                    AudioSystem.playSuccess();
+                    resultDiv.innerHTML = `
+            <div class="text-center">
+              <svg class="w-16 h-16 mx-auto mb-4 text-green-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              <h3 class="font-military text-green-400 mb-2">SUCCESS!</h3>
+              <p class="font-typewriter text-gray-300">You've tamed the tiger! It's now your loyal companion.</p>
+              <p class="font-hud text-yellow-400 mt-2">+25 XP</p>
+            </div>
+          `;
+
+                    if (!gameState.wildlifeComplete) {
+                        gameState.wildlifeComplete = true;
+                        updateXP(25);
+                        updateGameStatus();
+                    }
+                } else {
+                    AudioSystem.playFailure();
+                    resultDiv.innerHTML = `
+            <div class="text-center">
+              <svg class="w-16 h-16 mx-auto mb-4 text-red-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+              </svg>
+              <h3 class="font-military text-red-400 mb-2">DISTRACTION FAILED</h3>
+              <p class="font-typewriter text-gray-300">The tiger wasn't impressed by your flare. Try again!</p>
+            </div>
+          `;
+
+                    setTimeout(() => {
+                        document.getElementById('wildlife-choices').classList.remove('hidden');
+                        resultDiv.classList.add('hidden');
+                    }, 2000);
+                }
+            });
+        });
+
+        // Arsenal
+        document.querySelectorAll('.arsenal-item').forEach(item => {
+            item.addEventListener('click', function () {
+                const itemType = this.dataset.item;
+                document.getElementById('arsenal-display').classList.remove('hidden');
+                document.getElementById('arsenal-text').textContent = arsenalDescriptions[itemType];
+
+                if (!gameState.arsenalComplete) {
+                    gameState.arsenalComplete = true;
+                    updateGameStatus();
+                }
+            });
+        });
+
+        // Restart
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            gameState = {
+                xp: 0,
+                stealthComplete: false,
+                wildlifeComplete: false,
+                triviaComplete: false,
+                arsenalComplete: false,
+                shootingComplete: false,
+                triviaIndex: 0,
+                triviaScore: 0,
+                targetsHit: 0,
+                shootingActive: false,
+                timerSeconds: 0,
+                timerInterval: null
+            };
+
+            stopTimer();
+            document.getElementById('xp-fill').style.width = '0%';
+            document.getElementById('xp-text').textContent = '0/100';
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('stealth-hint').innerHTML = 'Hint: Look carefully near the center of the jungle...';
+            document.getElementById('wildlife-choices').classList.remove('hidden');
+            document.getElementById('wildlife-result').classList.add('hidden');
+            document.getElementById('arsenal-display').classList.add('hidden');
+            document.getElementById('target-count').textContent = '0';
+            document.getElementById('timer-display').textContent = '00:00';
+
+            updateGameStatus();
+            showPage('page-login');
+        });
+
+        // Audio System - Mystic Jungle Birthday Ambiance
+        const AudioSystem = {
+            context: null,
+            masterVolume: 5.0,
+            isPlaying: false,
+            oscillators: [],
+
+            init() {
+                if (!this.context) {
+                    this.context = new (window.AudioContext || window.webkitAudioContext)();
+                    this.resumeAudioContext();
+                    this.startBackgroundMusic();
+                }
+            },
+
+            resumeAudioContext() {
+                if (this.context.state === 'suspended') {
+                    this.context.resume();
+                }
+            },
+
+            playClick() {
+                if (!this.context) return;
+                try {
+                    const now = this.context.currentTime;
+                    const osc = this.context.createOscillator();
+                    const gain = this.context.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.context.destination);
+
+                    osc.frequency.value = 523.25; // C5
+                    gain.gain.setValueAtTime(0.05 * this.masterVolume, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                    this.oscillators.push(osc);
+                } catch (e) {
+                    console.log("Audio click error:", e);
+                }
+            },
+
+            playSelect() {
+                if (!this.context) return;
+                try {
+                    const now = this.context.currentTime;
+                    const osc = this.context.createOscillator();
+                    const gain = this.context.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.context.destination);
+
+                    osc.frequency.value = 659.25; // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.15); // G5
+
+                    gain.gain.setValueAtTime(0.08 * this.masterVolume, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                    this.oscillators.push(osc);
+                } catch (e) {
+                    console.log("Audio select error:", e);
+                }
+            },
+
+            playShoot() {
+                // Muted version - no sound
+                return;
+            },
+
+            playSuccess() {
+                if (!this.context) return;
+                try {
+                    const now = this.context.currentTime;
+                    // Play a happy birthday-like arpeggio
+                    const notes = [523.25, 587.33, 659.25, 698.46, 783.99]; // C, D, E, F, G
+
+                    notes.forEach((freq, i) => {
+                        setTimeout(() => {
+                            const osc = this.context.createOscillator();
+                            const gain = this.context.createGain();
+
+                            osc.connect(gain);
+                            gain.connect(this.context.destination);
+
+                            osc.frequency.value = freq;
+                            const startTime = this.context.currentTime;
+
+                            gain.gain.setValueAtTime(0.1 * this.masterVolume, startTime);
+                            gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.4);
+
+                            osc.start(startTime);
+                            osc.stop(startTime + 0.4);
+                            this.oscillators.push(osc);
+                        }, i * 100);
+                    });
+                } catch (e) {
+                    console.log("Audio success error:", e);
+                }
+            },
+
+            playFailure() {
+                if (!this.context) return;
+                try {
+                    const now = this.context.currentTime;
+                    const osc = this.context.createOscillator();
+                    const gain = this.context.createGain();
+
+                    osc.connect(gain);
+                    gain.connect(this.context.destination);
+
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.5);
+
+                    gain.gain.setValueAtTime(0.1 * this.masterVolume, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                    this.oscillators.push(osc);
+                } catch (e) {
+                    console.log("Audio failure error:", e);
+                }
+            },
+
+            startBackgroundMusic() {
+                if (!this.context || this.isPlaying) return;
+                this.isPlaying = true;
+
+                // ========== MYSTIC JUNGLE AMBIANCE ==========
+
+                // 1. Deep, rumbling jungle atmosphere (very low frequency)
+                const createJungleDrone = () => {
+                    try {
+                        const drone = this.context.createOscillator();
+                        const droneGain = this.context.createGain();
+                        const droneFilter = this.context.createBiquadFilter();
+
+                        drone.connect(droneFilter);
+                        droneFilter.connect(droneGain);
+                        droneGain.connect(this.context.destination);
+
+                        drone.type = 'sine';
+                        drone.frequency.value = 65.41; // Very low C2 - jungle rumble
+
+                        droneFilter.type = 'lowpass';
+                        droneFilter.frequency.value = 200;
+                        droneFilter.Q.value = 0.7;
+
+                        const now = this.context.currentTime;
+                        droneGain.gain.setValueAtTime(0, now);
+                        droneGain.gain.linearRampToValueAtTime(0.008 * this.masterVolume, now + 3);
+
+                        drone.start(now);
+                        this.oscillators.push(drone);
+
+                        // Subtle frequency modulation for living feel
+                        setInterval(() => {
+                            if (this.isPlaying) {
+                                const variation = 65.41 + (Math.random() * 2 - 1);
+                                drone.frequency.linearRampToValueAtTime(variation, this.context.currentTime + 5);
+                            }
+                        }, 3000);
+                    } catch (e) {
+                        console.log("Drone error:", e);
+                    }
+                };
+
+                // 2. Gentle wind chimes/bells (mystic element)
+                const createMysticChimes = () => {
+                    try {
+                        const playChime = () => {
+                            if (!this.isPlaying) return;
+
+                            const chime = this.context.createOscillator();
+                            const chimeGain = this.context.createGain();
+                            const chimeFilter = this.context.createBiquadFilter();
+
+                            chime.connect(chimeFilter);
+                            chimeFilter.connect(chimeGain);
+                            chimeGain.connect(this.context.destination);
+
+                            // Mystic scale: Pentatonic with some extra intervals
+                            const mysticNotes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99]; // C, E, G, C, E, G
+                            const baseFreq = mysticNotes[Math.floor(Math.random() * mysticNotes.length)];
+
+                            chime.type = 'sine';
+                            chime.frequency.value = baseFreq;
+
+                            chimeFilter.type = 'highpass';
+                            chimeFilter.frequency.value = 300;
+                            chimeFilter.Q.value = 1.5;
+
+                            const now = this.context.currentTime;
+                            chimeGain.gain.setValueAtTime(0, now);
+                            chimeGain.gain.linearRampToValueAtTime(0.006 * this.masterVolume, now + 0.2);
+                            chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 3);
+
+                            chime.start(now);
+                            chime.stop(now + 3);
+                            this.oscillators.push(chime);
+
+                            // Sometimes play harmonic
+                            if (Math.random() > 0.5) {
+                                setTimeout(() => {
+                                    if (this.isPlaying) {
+                                        const harmonic = this.context.createOscillator();
+                                        const harmonicGain = this.context.createGain();
+
+                                        harmonic.connect(harmonicGain);
+                                        harmonicGain.connect(this.context.destination);
+
+                                        harmonic.frequency.value = baseFreq * 2;
+
+                                        const harmonicTime = this.context.currentTime;
+                                        harmonicGain.gain.setValueAtTime(0, harmonicTime);
+                                        harmonicGain.gain.linearRampToValueAtTime(0.003 * this.masterVolume, harmonicTime + 0.3);
+                                        harmonicGain.gain.exponentialRampToValueAtTime(0.001, harmonicTime + 2);
+
+                                        harmonic.start(harmonicTime);
+                                        harmonic.stop(harmonicTime + 2);
+                                        this.oscillators.push(harmonic);
+                                    }
+                                }, 100);
+                            }
+                        };
+
+                        // Initial chime
+                        setTimeout(() => playChime(), 2000);
+
+                        // Schedule periodic chimes
+                        const scheduleChime = () => {
+                            if (!this.isPlaying) return;
+                            const nextDelay = 8000 + Math.random() * 12000; // 8-20 seconds
+                            setTimeout(() => {
+                                playChime();
+                                scheduleChime();
+                            }, nextDelay);
+                        };
+
+                        scheduleChime();
+                    } catch (e) {
+                        console.log("Chime error:", e);
+                    }
+                };
+
+                // 3. Gentle flowing water/river sound
+                const createRiverFlow = () => {
+                    try {
+                        const createWaterLayer = (baseFreq, volume) => {
+                            const water = this.context.createOscillator();
+                            const waterGain = this.context.createGain();
+                            const waterFilter = this.context.createBiquadFilter();
+                            const lfo = this.context.createOscillator();
+                            const lfoGain = this.context.createGain();
+
+                            water.connect(waterFilter);
+                            waterFilter.connect(waterGain);
+                            waterGain.connect(this.context.destination);
+
+                            lfo.connect(lfoGain);
+                            lfoGain.connect(water.frequency);
+
+                            water.type = 'sine';
+                            water.frequency.value = baseFreq;
+
+                            lfo.type = 'sine';
+                            lfo.frequency.value = 0.8 + Math.random() * 1.5; // Slow, gentle modulation
+
+                            lfoGain.gain.value = 5; // Small frequency variation
+
+                            waterFilter.type = 'highpass';
+                            waterFilter.frequency.value = 300;
+                            waterFilter.Q.value = 0.8;
+
+                            const now = this.context.currentTime;
+                            waterGain.gain.setValueAtTime(0, now);
+                            waterGain.gain.linearRampToValueAtTime(volume * this.masterVolume, now + 2);
+
+                            water.start(now);
+                            lfo.start(now);
+
+                            this.oscillators.push(water, lfo);
+                        };
+
+                        // Multiple layers for rich water sound
+                        setTimeout(() => {
+                            createWaterLayer(400, 0.003);
+                            setTimeout(() => createWaterLayer(600, 0.002), 500);
+                            setTimeout(() => createWaterLayer(800, 0.0015), 1000);
+                        }, 3000);
+                    } catch (e) {
+                        console.log("River error:", e);
+                    }
+                };
+
+                // 4. Distant tribal drums (very subtle)
+                const createTribalDrums = () => {
+                    try {
+                        const playDrum = () => {
+                            if (!this.isPlaying) return;
+
+                            const drum = this.context.createOscillator();
+                            const drumGain = this.context.createGain();
+                            const drumFilter = this.context.createBiquadFilter();
+
+                            drum.connect(drumFilter);
+                            drumFilter.connect(drumGain);
+                            drumGain.connect(this.context.destination);
+
+                            drum.type = 'sine';
+                            drum.frequency.setValueAtTime(80, this.context.currentTime);
+                            drum.frequency.exponentialRampToValueAtTime(60, this.context.currentTime + 0.3);
+
+                            drumFilter.type = 'bandpass';
+                            drumFilter.frequency.value = 100;
+                            drumFilter.Q.value = 2;
+
+                            const now = this.context.currentTime;
+                            drumGain.gain.setValueAtTime(0, now);
+                            drumGain.gain.linearRampToValueAtTime(0.004 * this.masterVolume, now + 0.05);
+                            drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+
+                            drum.start(now);
+                            drum.stop(now + 0.5);
+                            this.oscillators.push(drum);
+
+                            // Sometimes add shaker
+                            if (Math.random() > 0.7) {
+                                setTimeout(() => {
+                                    if (this.isPlaying) {
+                                        const shaker = this.context.createOscillator();
+                                        const shakerGain = this.context.createGain();
+
+                                        shaker.connect(shakerGain);
+                                        shakerGain.connect(this.context.destination);
+
+                                        shaker.frequency.setValueAtTime(600, this.context.currentTime);
+                                        shaker.frequency.exponentialRampToValueAtTime(800, this.context.currentTime + 0.2);
+
+                                        shakerGain.gain.setValueAtTime(0, this.context.currentTime);
+                                        shakerGain.gain.linearRampToValueAtTime(0.002 * this.masterVolume, this.context.currentTime + 0.1);
+                                        shakerGain.gain.exponentialRampToValueAtTime(0.001, this.context.currentTime + 0.3);
+
+                                        shaker.start(this.context.currentTime);
+                                        shaker.stop(this.context.currentTime + 0.3);
+                                        this.oscillators.push(shaker);
+                                    }
+                                }, 200);
+                            }
+                        };
+
+                        // Schedule drum pattern
+                        const scheduleDrum = () => {
+                            if (!this.isPlaying) return;
+                            setTimeout(() => {
+                                playDrum();
+                                // Sometimes play a second hit
+                                if (Math.random() > 0.5) {
+                                    setTimeout(() => {
+                                        if (this.isPlaying) playDrum();
+                                    }, 400);
+                                }
+                                scheduleDrum();
+                            }, 3000 + Math.random() * 7000);
+                        };
+
+                        setTimeout(() => scheduleDrum(), 5000);
+                    } catch (e) {
+                        console.log("Drum error:", e);
+                    }
+                };
+
+                // 5. Birthday celebration melody (very subtle, occasional)
+                const createBirthdayMelody = () => {
+                    try {
+                        const playMelodyNote = (freq, delay, duration) => {
+                            setTimeout(() => {
+                                if (!this.isPlaying) return;
+
+                                const note = this.context.createOscillator();
+                                const noteGain = this.context.createGain();
+
+                                note.connect(noteGain);
+                                noteGain.connect(this.context.destination);
+
+                                note.type = 'sine';
+                                note.frequency.value = freq;
+
+                                const now = this.context.currentTime;
+                                noteGain.gain.setValueAtTime(0, now);
+                                noteGain.gain.linearRampToValueAtTime(0.005 * this.masterVolume, now + 0.1);
+                                noteGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                                note.start(now);
+                                note.stop(now + duration);
+                                this.oscillators.push(note);
+                            }, delay);
+                        };
+
+                        // Play a subtle birthday arpeggio every minute or so
+                        const scheduleBirthdayArpeggio = () => {
+                            if (!this.isPlaying) return;
+
+                            // "Happy Birthday" first few notes (C, C, D, C, F, E)
+                            const birthdayNotes = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63];
+
+                            birthdayNotes.forEach((freq, i) => {
+                                playMelodyNote(freq, i * 200, 0.5);
+                            });
+
+                            // Schedule next arpeggio
+                            setTimeout(() => scheduleBirthdayArpeggio(), 60000 + Math.random() * 30000); // Every 60-90 seconds
+                        };
+
+                        setTimeout(() => scheduleBirthdayArpeggio(), 15000);
+                    } catch (e) {
+                        console.log("Melody error:", e);
+                    }
+                };
+
+                // ========== START ALL LAYERS ==========
+                try {
+                    setTimeout(() => createJungleDrone(), 1000);
+                    setTimeout(() => createMysticChimes(), 1500);
+                    setTimeout(() => createRiverFlow(), 2000);
+                    setTimeout(() => createTribalDrums(), 2500);
+                    setTimeout(() => createBirthdayMelody(), 3000);
+                } catch (e) {
+                    console.log("Music initialization error:", e);
+                }
+            },
+
+            stopBackgroundMusic() {
+                this.isPlaying = false;
+                // Stop all oscillators
+                this.oscillators.forEach(osc => {
+                    try {
+                        osc.stop();
+                    } catch (e) {
+                        // Oscillator already stopped
+                    }
+                });
+                this.oscillators = [];
+
+                if (this.context) {
+                    this.context.close();
+                    this.context = null;
+                }
+            },
+
+            toggleBackgroundMusic() {
+                if (this.isPlaying) {
+                    this.stopBackgroundMusic();
+                } else {
+                    this.init();
+                }
+            }
+        };
+
+        // Add sound effects to all buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize audio immediately and start music
+            setTimeout(() => {
+                if (!AudioSystem.context) {
+                    AudioSystem.init();
+                }
+            }, 1000);
+
+            // Initialize audio on first user interaction as fallback
+            document.body.addEventListener('click', () => {
+                if (!AudioSystem.context) {
+                    AudioSystem.init();
+                }
+            }, { once: true });
+
+            // Add click sounds to all tactical buttons
+            document.querySelectorAll('.btn-tactical').forEach(btn => {
+                btn.addEventListener('mouseenter', () => AudioSystem.playClick());
+                btn.addEventListener('click', () => AudioSystem.playSelect());
+            });
+
+            // Add sounds to choice buttons
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => AudioSystem.playClick());
+                btn.addEventListener('click', () => AudioSystem.playSelect());
+            });
+
+            // Add sounds to game cards
+            document.querySelectorAll('.mission-card.cursor-pointer').forEach(card => {
+                card.addEventListener('mouseenter', () => AudioSystem.playClick());
+                card.addEventListener('click', () => AudioSystem.playSelect());
+            });
+        });
+
+        // Initialize
+        onConfigChange(defaultConfig);
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9bc39ed5c322b79c',t:'MTc2ODEyNjE4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
